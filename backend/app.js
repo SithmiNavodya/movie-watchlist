@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const moviesRouter = require('./routes/movies');
+const statisticsRouter = require('./routes/statistics');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -13,6 +14,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/movies', moviesRouter);
+app.use('/api/statistics', statisticsRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
