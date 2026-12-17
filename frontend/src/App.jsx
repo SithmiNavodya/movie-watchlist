@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import MovieFormModal from './components/MovieFormModal';
 import { EmptyState } from './components/FeedbackStates';
 
 function PlaceholderPage({ title, description }) {
@@ -25,12 +27,31 @@ function NotFoundPage() {
 }
 
 export default function App() {
-  const handleOpenAddModal = () => {
-    // Wired to MovieFormModal in Step 6
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingMovie, setEditingMovie] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const openAddModal = () => {
+    setEditingMovie(null);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (movie) => {
+    setEditingMovie(movie);
+    setModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setModalOpen(false);
+    setEditingMovie(null);
+  };
+
+  const handleMovieSaved = () => {
+    setRefreshKey((k) => k + 1);
   };
 
   return (
-    <Layout onAddMovie={handleOpenAddModal}>
+    <Layout onAddMovie={openAddModal}>
       <Routes>
         <Route
           path="/"
@@ -38,6 +59,9 @@ export default function App() {
             <PlaceholderPage
               title="Your movie collection"
               description="Dashboard summary and recently added movies will appear here."
+              refreshKey={refreshKey}
+              onAddMovie={openAddModal}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -47,6 +71,9 @@ export default function App() {
             <PlaceholderPage
               title="All movies"
               description="Searchable and filterable movie collection."
+              refreshKey={refreshKey}
+              onAddMovie={openAddModal}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -56,6 +83,9 @@ export default function App() {
             <PlaceholderPage
               title="Watchlist"
               description="Planned and currently watching movies."
+              refreshKey={refreshKey}
+              onAddMovie={openAddModal}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -65,6 +95,9 @@ export default function App() {
             <PlaceholderPage
               title="Watched"
               description="Completed movies and watch history."
+              refreshKey={refreshKey}
+              onAddMovie={openAddModal}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -74,6 +107,9 @@ export default function App() {
             <PlaceholderPage
               title="Favorites"
               description="Your favorite movies."
+              refreshKey={refreshKey}
+              onAddMovie={openAddModal}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -83,6 +119,8 @@ export default function App() {
             <PlaceholderPage
               title="Movie details"
               description="Detailed movie metadata, rating, and personal review."
+              refreshKey={refreshKey}
+              onEditMovie={openEditModal}
             />
           }
         />
@@ -92,6 +130,7 @@ export default function App() {
             <PlaceholderPage
               title="Statistics"
               description="Charts and viewing insights."
+              refreshKey={refreshKey}
             />
           }
         />
@@ -109,6 +148,13 @@ export default function App() {
           }
         />
       </Routes>
+
+      <MovieFormModal
+        isOpen={modalOpen}
+        initialMovie={editingMovie}
+        onClose={handleCloseModal}
+        onSaved={handleMovieSaved}
+      />
     </Layout>
   );
 }
