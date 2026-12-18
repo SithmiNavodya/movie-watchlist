@@ -8,6 +8,7 @@ import AllMoviesPage from './pages/AllMoviesPage';
 import WatchlistPage from './pages/WatchlistPage';
 import WatchedPage from './pages/WatchedPage';
 import FavoritesPage from './pages/FavoritesPage';
+import MovieDetailsPage from './pages/MovieDetailsPage';
 
 function PlaceholderPage({ title, description }) {
   return (
@@ -110,9 +111,7 @@ export default function App() {
         <Route
           path="/movies/:id"
           element={
-            <PlaceholderPage
-              title="Movie details"
-              description="Detailed movie metadata, rating, and personal review."
+            <MovieDetailsPage
               refreshKey={refreshKey}
               onEditMovie={openEditModal}
             />
