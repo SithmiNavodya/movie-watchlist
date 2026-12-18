@@ -3,6 +3,11 @@ import { Link, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import MovieFormModal from './components/MovieFormModal';
 import { EmptyState } from './components/FeedbackStates';
+import DashboardPage from './pages/DashboardPage';
+import AllMoviesPage from './pages/AllMoviesPage';
+import WatchlistPage from './pages/WatchlistPage';
+import WatchedPage from './pages/WatchedPage';
+import FavoritesPage from './pages/FavoritesPage';
 
 function PlaceholderPage({ title, description }) {
   return (
@@ -56,9 +61,7 @@ export default function App() {
         <Route
           path="/"
           element={
-            <PlaceholderPage
-              title="Your movie collection"
-              description="Dashboard summary and recently added movies will appear here."
+            <DashboardPage
               refreshKey={refreshKey}
               onAddMovie={openAddModal}
               onEditMovie={openEditModal}
@@ -68,9 +71,7 @@ export default function App() {
         <Route
           path="/movies"
           element={
-            <PlaceholderPage
-              title="All movies"
-              description="Searchable and filterable movie collection."
+            <AllMoviesPage
               refreshKey={refreshKey}
               onAddMovie={openAddModal}
               onEditMovie={openEditModal}
@@ -80,9 +81,7 @@ export default function App() {
         <Route
           path="/watchlist"
           element={
-            <PlaceholderPage
-              title="Watchlist"
-              description="Planned and currently watching movies."
+            <WatchlistPage
               refreshKey={refreshKey}
               onAddMovie={openAddModal}
               onEditMovie={openEditModal}
@@ -92,9 +91,7 @@ export default function App() {
         <Route
           path="/watched"
           element={
-            <PlaceholderPage
-              title="Watched"
-              description="Completed movies and watch history."
+            <WatchedPage
               refreshKey={refreshKey}
               onAddMovie={openAddModal}
               onEditMovie={openEditModal}
@@ -104,11 +101,8 @@ export default function App() {
         <Route
           path="/favorites"
           element={
-            <PlaceholderPage
-              title="Favorites"
-              description="Your favorite movies."
+            <FavoritesPage
               refreshKey={refreshKey}
-              onAddMovie={openAddModal}
               onEditMovie={openEditModal}
             />
           }
