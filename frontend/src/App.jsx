@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useNavigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import MovieFormModal from './components/MovieFormModal';
 import { EmptyState } from './components/FeedbackStates';
@@ -9,26 +9,24 @@ import WatchlistPage from './pages/WatchlistPage';
 import WatchedPage from './pages/WatchedPage';
 import FavoritesPage from './pages/FavoritesPage';
 import MovieDetailsPage from './pages/MovieDetailsPage';
-
-function PlaceholderPage({ title, description }) {
-  return (
-    <section>
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-main">{title}</h1>
-      <p className="text-sm text-slate-400 mt-1">{description}</p>
-    </section>
-  );
-}
+import StatisticsPage from './pages/StatisticsPage';
 
 function NotFoundPage() {
+  const navigate = useNavigate();
   return (
-    <EmptyState
-      title="Page not found"
-      description="The page you are looking for does not exist in your movie collection."
-      actionLabel="Back to Dashboard"
-      onAction={() => {
-        window.location.href = '/';
-      }}
-    />
+    <div>
+      <EmptyState
+        title="Page not found"
+        description="The page you are looking for does not exist in your movie collection."
+        actionLabel="Back to Dashboard"
+        onAction={() => navigate('/')}
+      />
+      <div className="text-center">
+        <Link to="/" className="text-sm text-primary hover:underline">
+          Return to Dashboard
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -120,26 +118,13 @@ export default function App() {
         <Route
           path="/statistics"
           element={
-            <PlaceholderPage
-              title="Statistics"
-              description="Charts and viewing insights."
+            <StatisticsPage
               refreshKey={refreshKey}
+              onAddMovie={openAddModal}
             />
           }
         />
-        <Route
-          path="*"
-          element={
-            <div>
-              <NotFoundPage />
-              <div className="text-center">
-                <Link to="/" className="text-sm text-primary hover:underline">
-                  Return to Dashboard
-                </Link>
-              </div>
-            </div>
-          }
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       <MovieFormModal

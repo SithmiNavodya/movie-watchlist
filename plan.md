@@ -235,9 +235,9 @@ movie-watchlist/
 
 ## 8. Acceptance Criteria Checklist
 
-- [ ] Movie records persist after restarting the backend.
-- [ ] Invalid ratings, missing titles, and invalid statuses are rejected by the API.
-- [ ] Search, filters, watch status, watch history, and statistics accurately reflect stored records.
-- [ ] Interface works cleanly on both desktop and mobile screen sizes.
-- [ ] API failures and missing records display clear error messages.
-- [ ] Complete setup instructions and test results are documented in the repository.
+- [x] Movie records persist after restarting the backend.
+- [x] Invalid ratings, missing titles, and invalid statuses are rejected by the API.
+- [x] Search, filters, watch status, watch history, and statistics accurately reflect stored records.
+- [x] Interface works cleanly on both desktop and mobile screen sizes.
+- [x] API failures and missing records display clear error messages.
+- [x] Complete setup instructions and test results are documented in the repository.
